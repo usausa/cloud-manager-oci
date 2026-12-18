@@ -9,34 +9,34 @@
     <PackageReference Include="BunnyTail.ServiceRegistration" Version="2.0.0" />
     <!-- Transitive pin: GHSA-5crp-9r3c-p9vr (OCI.DotNetSDK.Common references 12.0.3) -->
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="OCI.DotNetSDK.Apigateway" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Artifacts" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Bastion" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Certificatesmanagement" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Common" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Computeinstanceagent" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Containerinstances" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Core" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Database" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Dns" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Events" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Functions" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Identity" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Identitydomains" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Loadbalancer" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Logging" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Loggingsearch" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Monitoring" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Networkloadbalancer" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Nosql" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Objectstorage" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Ons" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Queue" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Resourcesearch" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Secrets" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Usageapi" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Vault" Version="155.0.0" />
-    <PackageReference Include="OCI.DotNetSDK.Workrequests" Version="155.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Apigateway" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Artifacts" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Bastion" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Certificatesmanagement" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Common" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Computeinstanceagent" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Containerinstances" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Core" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Database" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Dns" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Events" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Functions" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Identity" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Identitydomains" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Loadbalancer" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Logging" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Loggingsearch" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Monitoring" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Networkloadbalancer" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Nosql" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Objectstorage" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Ons" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Queue" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Resourcesearch" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Secrets" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Usageapi" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Vault" Version="156.0.0" />
+    <PackageReference Include="OCI.DotNetSDK.Workrequests" Version="156.0.0" />
     <PackageReference Include="Usa.Smart.Core" Version="3.2.0" />
     <PackageReference Include="Usa.Smart.Data.Accessor" Version="3.3.0" />
     <PackageReference Include="Usa.Smart.Data.Accessor.Extensions.DependencyInjection" Version="3.3.0" />
