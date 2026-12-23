@@ -9,7 +9,7 @@ public sealed partial class JobAccessor
     [Query]
     public partial ValueTask<List<JobDefinitionEntity>> QueryAllAsync(CancellationToken cancellationToken);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<JobDefinitionEntity?> QueryAsync(long id, CancellationToken cancellationToken);
 
     [ExecuteScalar]
