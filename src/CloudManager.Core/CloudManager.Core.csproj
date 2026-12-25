@@ -43,4 +43,8 @@
     <PackageReference Include="Usa.Smart.Mapper" Version="1.1.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="CloudManager.UnitTests" />
+  </ItemGroup>
+
 </Project>
