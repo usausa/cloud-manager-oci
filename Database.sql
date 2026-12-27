@@ -17,14 +17,14 @@ CREATE TABLE IF NOT EXISTS JobDefinition (
 );
 
 CREATE TABLE IF NOT EXISTS JobExecutionLog (
-    Id          INTEGER  NOT NULL,
-    JobId       INTEGER  NOT NULL,
-    JobName     TEXT     NOT NULL,
-    StartedAt   TEXT     NOT NULL,
-    FinishedAt  TEXT,
-    Status      TEXT     NOT NULL,
-    Message     TEXT,
-    ErrorDetail TEXT,
+    Id           INTEGER  NOT NULL,
+    JobId        INTEGER  NOT NULL,
+    JobName      TEXT     NOT NULL,
+    StartedAt    TEXT     NOT NULL,
+    FinishedAt   TEXT,
+    Status       TEXT     NOT NULL,
+    Message      TEXT,
+    ErrorDetail  TEXT,
     PRIMARY KEY (Id AUTOINCREMENT)
 );
 

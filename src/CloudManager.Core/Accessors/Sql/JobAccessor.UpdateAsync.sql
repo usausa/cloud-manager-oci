@@ -1,5 +1,7 @@
-UPDATE JobDefinition
-SET Name = /*@ name */'',
+UPDATE
+    JobDefinition
+SET
+    Name = /*@ name */'',
     Description = /*@ description */'',
     ProfileName = /*@ profileName */'',
     RegionName = /*@ regionName */'',
@@ -10,4 +12,5 @@ SET Name = /*@ name */'',
     CronTimeZone = /*@ cronTimeZone */'',
     IsEnabled = /*@ isEnabled */1,
     UpdatedAt = /*@ updatedAt */''
-WHERE Id = /*@ id */0
+WHERE
+    Id = /*@ id */0
