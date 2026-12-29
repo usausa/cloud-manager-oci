@@ -4,6 +4,7 @@
   // Common
   "indentSize": 4,
   "maxLineLength": 120,
+  "maxInsertLineLength": 80,
 
   // Clauses
   "clauseBodyPosition": "nextLine",
@@ -12,6 +13,11 @@
   // Joins
   "breakJoinConditions": "always",
   "joinOnPosition": "trailing",
+
+  // INSERT
+  "breakInsertStatements": "ifLong",
+  "breakInsertLists": "always",
+  "breakInsertMultiRowColumns": "never",
 
   // Subqueries, parentheses and CASE
   "breakSubqueries": "ifWritten",
