@@ -14,6 +14,49 @@ public sealed class JobServiceTests : IClassFixture<TestApplicationFactory>
         this.factory = factory;
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task JobExecutionFailuresAreRecordedWithoutCloudAccess(bool invalidOperation)
+    {
+        var service = factory.Services.GetRequiredService<JobService>();
+        var logs = factory.Services.GetRequiredService<JobLogService>();
+        var execution = factory.Services.GetRequiredService<JobExecutionService>();
+        var cancel = TestContext.Current.CancellationToken;
+        var definition = CreateJob("test-execution") with { ProfileName = "test-" + Guid.NewGuid().ToString("N") };
+        var id = await service.InsertAsync(definition, cancel);
+        definition = definition with { Id = id };
+        if (invalidOperation)
+        {
+            definition = definition with { Operation = (JobOperation)Int32.MaxValue };
+        }
+
+        var status = await execution.ExecuteAsync(definition, cancel);
+        var result = Assert.Single(await logs.QueryByJobAsync(id, 10, cancel));
+        Assert.Equal(JobExecutionStatus.Failure, status);
+        Assert.Equal(JobExecutionStatus.Failure, result.Status);
+        Assert.NotNull(result.FinishedAt);
+        Assert.NotNull(result.ErrorDetail);
+        Assert.NotEmpty(result.ErrorDetail);
+        await service.DeleteAsync(id, cancel);
+    }
+
+    [Fact]
+    public async Task JobManagerRegistersUpdatesAndRemovesScheduledJobs()
+    {
+        var manager = factory.Services.GetRequiredService<CloudManager.Host.Infrastructure.Jobs.JobManager>();
+        var service = factory.Services.GetRequiredService<JobService>();
+        var cancel = TestContext.Current.CancellationToken;
+        var definition = CreateJob("test-scheduled") with { CronExpression = "0 0 1 6 *", IsEnabled = true };
+        var id = await manager.AddAsync(definition, cancel);
+        definition = definition with { Id = id };
+        Assert.NotNull(manager.GetNextExecutionTime(definition));
+        Assert.True(await manager.UpdateAsync(definition with { IsEnabled = false }, cancel));
+        Assert.Null(manager.GetNextExecutionTime(definition));
+        Assert.True(await manager.DeleteAsync(id, cancel));
+        Assert.Null(await service.QueryAsync(id, cancel));
+    }
+
     private static JobDefinition CreateJob(string name) => new(
         0,
         name,
@@ -92,6 +135,20 @@ public sealed class JobServiceTests : IClassFixture<TestApplicationFactory>
         Assert.Contains(all, static x => x.Name == "updated");
         Assert.True(deleted);
         Assert.Null(afterDelete);
+    }
+
+    [Fact]
+    public async Task DeletingJobRemovesItsHistory()
+    {
+        _ = factory.CreateClient();
+        var service = factory.Services.GetRequiredService<JobService>();
+        var logs = factory.Services.GetRequiredService<JobLogService>();
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var id = await service.InsertAsync(CreateJob("deleted-history"), cancellationToken);
+        await logs.StartAsync(id, "deleted-history", cancellationToken);
+        Assert.True(await service.DeleteAsync(id, cancellationToken));
+        Assert.Empty(await logs.QueryByJobAsync(id, 10, cancellationToken));
+        Assert.Null(await service.QueryAsync(id, cancellationToken));
     }
 
     [Fact]

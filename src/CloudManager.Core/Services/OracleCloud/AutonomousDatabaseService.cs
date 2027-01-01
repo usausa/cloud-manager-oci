@@ -116,6 +116,7 @@ public sealed class AutonomousDatabaseService
         var response = await database.CreateAutonomousDatabaseBackup(
             new CreateAutonomousDatabaseBackupRequest
             {
+                OpcRetryToken = Guid.NewGuid().ToString("N"),
                 CreateAutonomousDatabaseBackupDetails = new CreateAutonomousDatabaseBackupDetails
                 {
                     AutonomousDatabaseId = databaseId,

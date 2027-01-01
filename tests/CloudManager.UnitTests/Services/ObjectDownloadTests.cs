@@ -11,7 +11,7 @@ public sealed class ObjectDownloadTests
     [InlineData(true)]
     public async Task ReadDisposesInput(bool fail)
     {
-        using var input = new TrackedStream(fail);
+        await using var input = new TrackedStream(fail);
         if (fail)
         {
             await Assert.ThrowsAsync<IOException>(async () => await ObjectStorageService.ReadBytesAsync(input, 3, null, TestContext.Current.CancellationToken));
@@ -26,9 +26,9 @@ public sealed class ObjectDownloadTests
     [Fact]
     public async Task CopyDisposesOnlyInput()
     {
-        using var input = new TrackedStream(false);
+        await using var input = new TrackedStream(false);
         using var destination = new MemoryStream();
-        await ObjectStorageService.CopyObjectAsync(input, destination, TestContext.Current.CancellationToken);
+        await ObjectStorageService.CopyStreamAsync(input, destination, TestContext.Current.CancellationToken);
         Assert.True(input.IsDisposed);
         Assert.True(destination.CanWrite);
         Assert.Equal(new byte[] { 1, 2, 3 }, destination.ToArray());
@@ -37,7 +37,7 @@ public sealed class ObjectDownloadTests
     [Fact]
     public async Task CancelledReadDisposesInput()
     {
-        using var input = new TrackedStream(false);
+        await using var input = new TrackedStream(false);
         using var source = new CancellationTokenSource();
         await source.CancelAsync();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await ObjectStorageService.ReadBytesAsync(input, 3, null, source.Token));

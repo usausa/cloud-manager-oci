@@ -89,6 +89,7 @@ public sealed class FunctionsService
                     ? InvokeFunctionRequest.FnInvokeTypeEnum.Detached
                     : InvokeFunctionRequest.FnInvokeTypeEnum.Sync
             },
+            retryConfiguration: OciClientFactory.ThrottleOnlyRetry,
             cancellationToken: cancellationToken);
 
         var result = string.Empty;

@@ -54,7 +54,7 @@
                 <MudText Typo="Typo.subtitle2">レコード: @selectedZone.Name</MudText>
                 <MudSpacer />
                 <MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Outlined" Color="Color.Primary"
-                           Size="Size.Small" OnClick="() => OpenUpsertDialogAsync(null)" Disabled="IsRunning">追加/更新</MudButton>
+                           Size="Size.Small" OnClick="() => OpenUpsertDialogAsync(null)" Disabled="@(IsRunning || !isRecordsLoaded)">追加/更新</MudButton>
                 <MudButton StartIcon="@Icons.Material.Filled.Refresh" Variant="Variant.Outlined" Size="Size.Small"
                            OnClick="LoadRecordsAsync" Disabled="IsBusy">更新</MudButton>
             </MudStack>

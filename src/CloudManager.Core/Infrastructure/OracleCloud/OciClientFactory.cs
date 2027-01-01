@@ -1,10 +1,14 @@
 namespace CloudManager.Infrastructure.OracleCloud;
 
+using System.Collections.Concurrent;
+using System.Runtime.ExceptionServices;
+
 using Oci.ApigatewayService;
 using Oci.ArtifactsService;
 using Oci.BastionService;
 using Oci.CertificatesmanagementService;
 using Oci.Common;
+using Oci.Common.Model;
 using Oci.Common.Retry;
 using Oci.ComputeinstanceagentService;
 using Oci.ContainerinstancesService;
@@ -48,11 +52,25 @@ public sealed class OciClientFactory
         }
     };
 
+    // Synchronous functions run for up to 300 seconds
+    private static readonly ClientConfiguration FunctionsInvokeConfiguration = new() { TimeoutMillis = 310_000 };
+
+    // For operations without a retry token: only throttling (429) is retried because the request was not processed
+    internal static readonly RetryConfiguration ThrottleOnlyRetry = new()
+    {
+        MaxAttempts = 5,
+        TotalElapsedTimeInSecs = 60,
+        GetNextDelayInSeconds = static attempt => Math.Min(Math.Pow(2, attempt), 8),
+        RetryableErrors = [new Tuple<int, string>(429, string.Empty)]
+    };
+
     private readonly Func<OciContext> resolver;
 
     private string? namespaceTenancyId;
 
     private string? namespaceName;
+
+    public event EventHandler<OciListingWarningEventArgs>? ListingWarning;
 
     public OciClientFactory(Func<OciContext> resolver)
     {
@@ -81,7 +99,29 @@ public sealed class OciClientFactory
             return await list(compartmentIds[0]);
         }
 
-        var results = await OciParallel.MapAsync(compartmentIds, MaxParallelCompartments, list, cancellationToken);
+        var failures = new ConcurrentQueue<(string CompartmentId, OciException Error)>();
+        var results = await OciParallel.MapAsync(compartmentIds, MaxParallelCompartments, async compartmentId =>
+        {
+            try
+            {
+                return await list(compartmentId);
+            }
+            catch (OciException ex) when (ex.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.NotFound)
+            {
+                failures.Enqueue((compartmentId, ex));
+                return [];
+            }
+        }, cancellationToken);
+        if (failures.TryPeek(out var first))
+        {
+            if (failures.Count == compartmentIds.Count)
+            {
+                ExceptionDispatchInfo.Throw(first.Error);
+            }
+
+            ListingWarning?.Invoke(this, new OciListingWarningEventArgs([.. failures.Select(static x => x.CompartmentId).Order(StringComparer.Ordinal)], first.Error.FormatError()));
+        }
+
         return [.. results.SelectMany(static x => x)];
     }
 
@@ -134,7 +174,7 @@ public sealed class OciClientFactory
     // The invoke endpoint differs per function
     public FunctionsInvokeClient CreateFunctionsInvokeClient(string invokeEndpoint)
     {
-        var client = new FunctionsInvokeClient(Resolve().Provider, ClientConfiguration);
+        var client = new FunctionsInvokeClient(Resolve().Provider, FunctionsInvokeConfiguration);
         client.SetEndpoint(invokeEndpoint);
         return client;
     }

@@ -18,7 +18,7 @@
             <MudSelectItem Value="@m">@m 月</MudSelectItem>
         }
     </MudSelect>
-    <MudSwitch T="bool" Value="compartmentOnly" ValueChanged="OnScopeChangedAsync" Color="Color.Primary" Label="現在のコンパートメントのみ" Disabled="IsTenancyScope" />
+    <MudSwitch T="bool" Value="compartmentOnly" ValueChanged="OnScopeChangedAsync" Color="Color.Primary" Label="現在のコンパートメントのみ（配下を含まない）" Disabled="IsTenancyScope" />
     <MudButton StartIcon="@Icons.Material.Filled.Refresh" Variant="Variant.Outlined" Size="Size.Small"
                OnClick="LoadAsync" Disabled="IsBusy">更新</MudButton>
 </MudStack>

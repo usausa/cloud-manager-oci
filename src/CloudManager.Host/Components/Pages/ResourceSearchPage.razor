@@ -20,7 +20,7 @@
                     <MudSelectItem Value="@type">@type</MudSelectItem>
                 }
             </MudSelect>
-            <MudSwitch T="bool" Value="compartmentOnly" ValueChanged="OnScopeChanged" Color="Color.Primary" Label="現在のコンパートメントのみ" Disabled="IsTenancyScope" />
+            <MudSwitch T="bool" Value="compartmentOnly" ValueChanged="OnScopeChanged" Color="Color.Primary" Label="現在のコンパートメントのみ（配下を含まない）" Disabled="IsTenancyScope" />
             <MudButton StartIcon="@Icons.Material.Filled.Search" Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
                        OnClick="SearchAsync" Disabled="@(IsLoading || String.IsNullOrWhiteSpace(query))">検索</MudButton>
         </MudStack>

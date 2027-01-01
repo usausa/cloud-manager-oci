@@ -72,6 +72,7 @@ public sealed class IdentityDomainsService
             new PutUserPasswordResetterRequest
             {
                 UserPasswordResetterId = userId,
+                OpcRetryToken = Guid.NewGuid().ToString("N"),
                 UserPasswordResetter = new UserPasswordResetter { Schemas = ["urn:ietf:params:scim:schemas:oracle:idcs:UserPasswordResetter"] }
             },
             cancellationToken: cancellationToken);

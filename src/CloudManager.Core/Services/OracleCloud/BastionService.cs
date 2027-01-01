@@ -103,6 +103,7 @@ public sealed class BastionService
         var response = await bastion.CreateSession(
             new CreateSessionRequest
             {
+                OpcRetryToken = Guid.NewGuid().ToString("N"),
                 CreateSessionDetails = new CreateSessionDetails
                 {
                     BastionId = bastionId,

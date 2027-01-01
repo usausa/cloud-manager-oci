@@ -176,7 +176,7 @@ public sealed class ObjectStorageService
 
     internal static async ValueTask<byte[]> ReadBytesAsync(Stream stream, long total, IProgress<ProgressUpdate>? progress, CancellationToken cancellationToken)
     {
-        using var input = stream;
+        await using var input = stream;
         using var memory = new MemoryStream(total > 0 ? (int)Math.Min(total, Int32.MaxValue) : 0);
         var buffer = new byte[81920];
         long transferred = 0;
@@ -200,12 +200,12 @@ public sealed class ObjectStorageService
             new GetObjectRequest { NamespaceName = namespaceName, BucketName = bucketName, ObjectName = objectName },
             cancellationToken: cancellationToken,
             completionOption: HttpCompletionOption.ResponseHeadersRead);
-        await CopyObjectAsync(response.InputStream, destination, cancellationToken);
+        await CopyStreamAsync(response.InputStream, destination, cancellationToken);
     }
 
-    internal static async ValueTask CopyObjectAsync(Stream stream, Stream destination, CancellationToken cancellationToken)
+    internal static async ValueTask CopyStreamAsync(Stream stream, Stream destination, CancellationToken cancellationToken)
     {
-        using var input = stream;
+        await using var input = stream;
         await input.CopyToAsync(destination, cancellationToken);
     }
 

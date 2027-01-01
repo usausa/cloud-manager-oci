@@ -6,14 +6,15 @@ public sealed class ProfileResolverTests
     [Fact]
     public void UnknownProfileThrowsInvalidOperation()
     {
-        var ex = Assert.Throws<InvalidOperationException>(() => ProfileResolver.Resolve("cloudmanager-test", null, null));
+        var profile = "cloudmanager-test-" + Guid.NewGuid().ToString("N");
+        var ex = Assert.Throws<InvalidOperationException>(() => ProfileResolver.Resolve(profile, null, null));
 
-        Assert.Contains("cloudmanager-test", ex.Message, StringComparison.Ordinal);
+        Assert.Contains(profile, ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]
     public void UnknownProfileHasNoValues()
     {
-        Assert.Null(ProfileResolver.GetProfileValue("cloudmanager-test", "tenancy"));
+        Assert.Null(ProfileResolver.GetProfileValue("cloudmanager-test-" + Guid.NewGuid().ToString("N"), "tenancy"));
     }
 }

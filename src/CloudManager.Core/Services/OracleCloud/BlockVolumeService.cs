@@ -136,6 +136,7 @@ public sealed class BlockVolumeService
             var response = await blockstorage.CreateBootVolumeBackup(
                 new CreateBootVolumeBackupRequest
                 {
+                    OpcRetryToken = Guid.NewGuid().ToString("N"),
                     CreateBootVolumeBackupDetails = new CreateBootVolumeBackupDetails { BootVolumeId = volumeId, DisplayName = displayName }
                 },
                 cancellationToken: cancellationToken);
@@ -146,6 +147,7 @@ public sealed class BlockVolumeService
             var response = await blockstorage.CreateVolumeBackup(
                 new CreateVolumeBackupRequest
                 {
+                    OpcRetryToken = Guid.NewGuid().ToString("N"),
                     CreateVolumeBackupDetails = new CreateVolumeBackupDetails { VolumeId = volumeId, DisplayName = displayName }
                 },
                 cancellationToken: cancellationToken);

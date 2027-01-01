@@ -64,7 +64,7 @@ public sealed class VaultService
     public async ValueTask RotateSecretAsync(string secretId, CancellationToken cancellationToken = default)
     {
         using var vaults = factory.CreateVaultsClient();
-        await vaults.RotateSecret(new RotateSecretRequest { SecretId = secretId }, cancellationToken: cancellationToken);
+        await vaults.RotateSecret(new RotateSecretRequest { SecretId = secretId, OpcRetryToken = Guid.NewGuid().ToString("N") }, cancellationToken: cancellationToken);
     }
 }
 #pragma warning restore CA1724

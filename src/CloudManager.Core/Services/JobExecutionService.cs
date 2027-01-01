@@ -43,7 +43,7 @@ public sealed class JobExecutionService
             status = JobExecutionStatus.Success;
             log.InfoJobSuccess(job.Id, job.Name, message);
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             status = JobExecutionStatus.Failure;
             errorDetail = "Cancelled";
@@ -54,7 +54,7 @@ public sealed class JobExecutionService
             errorDetail = ex.FormatError();
             log.WarnJobFailed(job.Id, job.Name, errorDetail, ex);
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when ((ex is not OperationCanceledException) || !cancellationToken.IsCancellationRequested)
         {
             status = JobExecutionStatus.Failure;
             errorDetail = ex.ToString();

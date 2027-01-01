@@ -73,7 +73,7 @@ public sealed partial class JobsPage
 
     private async Task DeleteAsync(JobDefinition job)
     {
-        if (!await DialogService.ShowConfirm("ジョブ削除", $"ジョブ「{job.Name}」を削除しますか？"))
+        if (!await DialogService.ShowConfirm("ジョブ削除", $"ジョブ「{job.Name}」と実行履歴を削除しますか？"))
         {
             return;
         }

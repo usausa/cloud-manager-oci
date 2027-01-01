@@ -68,6 +68,7 @@ public sealed class QueueService
                 QueueId = queueId,
                 PutMessagesDetails = new PutMessagesDetails { Messages = [new PutMessagesDetailsEntry { Content = content }] }
             },
+            retryConfiguration: OciClientFactory.ThrottleOnlyRetry,
             cancellationToken: cancellationToken);
     }
 

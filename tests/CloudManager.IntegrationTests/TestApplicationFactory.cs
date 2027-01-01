@@ -17,7 +17,7 @@ public sealed class TestApplicationFactory : WebApplicationFactory<Program>
         builder.UseSetting("http_ports", string.Empty);
         builder.ConfigureTestServices(services => services.AddDataProtection().PersistKeysToFileSystem(keyDirectory).UseEphemeralDataProtectionProvider());
         builder.UseSetting("ConnectionStrings:Default", $"Data Source={databaseFile};Cache=Shared;Pooling=False");
-        builder.UseSetting("Oci:DefaultProfile", "cloudmanager-test");
+        builder.UseSetting("Oci:DefaultProfile", "cloudmanager-test-" + Guid.NewGuid().ToString("N"));
         builder.UseSetting("Profiler:SqlLog:Enable", "false");
         builder.UseSetting("Log:HttpLog", "false");
     }

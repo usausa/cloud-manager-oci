@@ -19,7 +19,7 @@ public sealed class JobFormValidator : AbstractValidator<JobForm>
             .WithMessage("サービスに対応した操作を選択してください。");
         RuleFor(static x => x.CronExpression)
             .NotEmpty().WithMessage("Cron 式を入力してください。")
-            .Must(BeValidCron).WithMessage("Cron 式の形式が正しくありません。");
+            .Must(BeValidCron).WithMessage("Cron 式の形式が正しくないか、実行される日時がありません。");
 
         RuleFor(static x => x.InstanceId)
             .NotEmpty().WithMessage("Compute インスタンスの OCID を入力してください。")
@@ -49,7 +49,8 @@ public sealed class JobFormValidator : AbstractValidator<JobForm>
         return result.IsValid ? [] : result.Errors.Select(static e => e.ErrorMessage);
     };
 
-    private static bool BeValidCron(string expression) => CronExpression.TryParse(expression, out _);
+    private static bool BeValidCron(string expression) =>
+        CronExpression.TryParse(expression, out var cron) && (cron.GetNextOccurrence(DateTimeOffset.UtcNow) is not null);
 
     // OCIDs look like ocid1.<type>.<realm>.[region].<id>
     private static bool BeOcid(string value, string resourceType) =>

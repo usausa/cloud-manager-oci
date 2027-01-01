@@ -34,6 +34,11 @@ public static class ObjectStorageEndpoints
             return TypedResults.Problem(statusCode: StatusCodes.Status400BadRequest, title: "name and profile are required.");
         }
 
+        if (!ProfileResolver.IsValidRegion(region))
+        {
+            return TypedResults.Problem(statusCode: StatusCodes.Status400BadRequest, title: "region is invalid.");
+        }
+
         // Objects are addressed by bucket and name, so no compartment is needed
         var service = new ObjectStorageService(OciClientFactory.Create(profile, region, null));
 

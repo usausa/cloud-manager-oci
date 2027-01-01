@@ -77,6 +77,7 @@ public sealed class NotificationsService
                 TopicId = topicId,
                 MessageDetails = new MessageDetails { Title = String.IsNullOrWhiteSpace(title) ? null : title, Body = body }
             },
+            retryConfiguration: OciClientFactory.ThrottleOnlyRetry,
             cancellationToken: cancellationToken);
         return response.PublishResult.MessageId;
     }

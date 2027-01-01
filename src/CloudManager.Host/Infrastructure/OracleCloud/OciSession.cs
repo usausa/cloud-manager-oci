@@ -13,6 +13,8 @@ public sealed class OciSession
 
     private Task? loading;
 
+    private int generation;
+
     public string ProfileName { get; private set; }
 
     public Region? Region { get; private set; }
@@ -54,7 +56,7 @@ public sealed class OciSession
         else if (IsProfileAvailable)
         {
             var regionId = ProfileResolver.GetProfileValue(ProfileName, "region");
-            Region = String.IsNullOrWhiteSpace(regionId) ? null : Region.FromRegionId(regionId);
+            Region = !String.IsNullOrWhiteSpace(regionId) && ProfileResolver.IsValidRegion(regionId) ? Region.FromRegionId(regionId) : null;
         }
 
         TenancyId = IsProfileAvailable ? ProfileResolver.GetProfileValue(ProfileName, "tenancy") : null;
@@ -71,6 +73,7 @@ public sealed class OciSession
     public void SetProfile(string profileName, string? regionId)
     {
         var resolved = ProfileResolver.Resolve(profileName, regionId, null);
+        generation++;
         ProfileName = profileName;
         Region = resolved.Region;
         TenancyId = resolved.TenancyId;
@@ -110,10 +113,20 @@ public sealed class OciSession
 
     private async Task LoadAsync(IdentityService identity)
     {
+        var version = generation;
         try
         {
             var compartments = await identity.ListCompartmentsAsync();
+            if (version != generation)
+            {
+                return;
+            }
+
             var regions = await identity.ListRegionSubscriptionsAsync();
+            if (version != generation)
+            {
+                return;
+            }
 
             Compartments = compartments;
             AvailableRegions = regions.Select(static x => x.RegionName).ToList();
@@ -122,7 +135,10 @@ public sealed class OciSession
         }
         finally
         {
-            loading = null;
+            if (version == generation)
+            {
+                loading = null;
+            }
         }
     }
 

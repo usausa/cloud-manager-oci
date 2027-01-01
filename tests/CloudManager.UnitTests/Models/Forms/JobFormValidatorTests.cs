@@ -30,6 +30,7 @@ public sealed class JobFormValidatorTests
     [InlineData("")]
     [InlineData("invalid")]
     [InlineData("0 25 * * *")]
+    [InlineData("0 0 30 2 *")]
     public void InvalidCronFails(string cron)
     {
         var form = CreateValidForm();
@@ -38,6 +39,14 @@ public sealed class JobFormValidatorTests
         var result = Validator.Validate(form);
 
         Assert.Contains(result.Errors, static x => x.PropertyName == nameof(JobForm.CronExpression));
+    }
+
+    [Fact]
+    public void LeapDayCronRemainsValid()
+    {
+        var form = CreateValidForm();
+        form.CronExpression = "0 0 29 2 *";
+        Assert.True(Validator.Validate(form).IsValid);
     }
 
     // Only the fields required by the operation are validated

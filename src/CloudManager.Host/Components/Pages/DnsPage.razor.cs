@@ -19,6 +19,8 @@ public sealed partial class DnsPage
 
     private bool isRecordsLoading;
 
+    private bool isRecordsLoaded;
+
     [Inject]
     public required DnsService Service { get; set; }
 
@@ -53,9 +55,11 @@ public sealed partial class DnsPage
             return Task.CompletedTask;
         }
 
+        isRecordsLoaded = false;
         return LoadAsync(async () =>
         {
             records = await Service.ListRecordsAsync(selectedZone.Id, selectedZone.Scope, CancellationToken);
+            isRecordsLoaded = true;
         }, x => isRecordsLoading = x);
     }
 
@@ -70,9 +74,10 @@ public sealed partial class DnsPage
             return;
         }
 
+        var zone = selectedZone;
         var dialog = await DialogService.ShowAsync<DnsRecordDialog>("レコード追加/更新", new DialogParameters<DnsRecordDialog>
         {
-            { x => x.ZoneName, selectedZone.Name },
+            { x => x.ZoneName, zone.Name },
             { x => x.Record, record }
         },
         Styles.MediumDialog);
@@ -83,13 +88,27 @@ public sealed partial class DnsPage
         }
 
         var p = (DnsRecordParams)result.Data!;
+        var existing = FindRecord(records, p.Domain, p.Rtype);
+        if ((record is null) && (existing is not null) &&
+            (await DialogService.ShowOperationConfirm("既存レコードの上書き",
+                $"{p.Domain} ({p.Rtype}) の既存の値を置き換えます。現在の値: {String.Join(", ", existing.Rdata)}") is null))
+        {
+            return;
+        }
+
         await RunAsync("保存中...", async (_, cancellationToken) =>
         {
-            await Service.UpsertRecordAsync(selectedZone.Id, selectedZone.Scope, p.Domain, p.Rtype, p.Ttl, p.Values, cancellationToken);
+            await Service.UpsertRecordAsync(zone.Id, zone.Scope, p.Domain, p.Rtype, p.Ttl, p.Values, cancellationToken);
             Snackbar.AddSuccess($"{p.Domain} を保存しました。");
             await LoadRecordsAsync();
         });
     }
+
+    // The trailing dot of a domain is optional
+    internal static DnsRecordInfo? FindRecord(IEnumerable<DnsRecordInfo> records, string domain, string rtype) =>
+        records.FirstOrDefault(x =>
+            String.Equals(x.Domain.TrimEnd('.'), domain.TrimEnd('.'), StringComparison.OrdinalIgnoreCase) &&
+            String.Equals(x.Rtype, rtype, StringComparison.OrdinalIgnoreCase));
 
     private async Task DeleteRecordAsync(DnsRecordInfo record)
     {

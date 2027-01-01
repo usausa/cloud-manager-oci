@@ -53,6 +53,23 @@ public static class ProfileResolver
         return new OciContext(provider, region, tenancyId, selected, [selected]);
     }
 
+    public static bool IsValidRegion(string? regionId)
+    {
+        if (String.IsNullOrWhiteSpace(regionId))
+        {
+            return true;
+        }
+        try
+        {
+            _ = Region.FromRegionId(regionId);
+            return true;
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+    }
+
     private static bool ProfileExists(string name)
     {
         try

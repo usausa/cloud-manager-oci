@@ -89,7 +89,7 @@ public abstract class OciComponentBase : AppComponentBase
             await EnsureScopeAsync();
             await load();
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when ((ex is not OperationCanceledException) || !CancellationToken.IsCancellationRequested)
         {
             ErrorMessage = FormatError(ex);
         }
@@ -122,7 +122,7 @@ public abstract class OciComponentBase : AppComponentBase
                 await reload();
             }
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when ((ex is not OperationCanceledException) || !CancellationToken.IsCancellationRequested)
         {
             ErrorMessage = FormatError(ex);
             Snackbar.AddError(ErrorMessage);

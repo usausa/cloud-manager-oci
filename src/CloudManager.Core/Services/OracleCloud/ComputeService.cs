@@ -105,7 +105,7 @@ public sealed class ComputeService
     public async ValueTask RebootAsync(string instanceId, bool force, CancellationToken cancellationToken = default)
     {
         using var compute = factory.CreateComputeClient();
-        await compute.InstanceAction(new InstanceActionRequest { InstanceId = instanceId, Action = force ? "RESET" : "SOFTRESET" }, cancellationToken: cancellationToken);
+        await compute.InstanceAction(new InstanceActionRequest { InstanceId = instanceId, Action = force ? "RESET" : "SOFTRESET", OpcRetryToken = Guid.NewGuid().ToString("N") }, cancellationToken: cancellationToken);
     }
 
     // Terminates an instance and its boot volume, polling until TERMINATED when wait is set
@@ -131,6 +131,7 @@ public sealed class ComputeService
         var created = await agent.CreateInstanceAgentCommand(
             new CreateInstanceAgentCommandRequest
             {
+                OpcRetryToken = Guid.NewGuid().ToString("N"),
                 CreateInstanceAgentCommandDetails = new CreateInstanceAgentCommandDetails
                 {
                     CompartmentId = instance.Instance.CompartmentId,
@@ -167,7 +168,7 @@ public sealed class ComputeService
             },
             static state => state is "SUCCEEDED" or "FAILED" or "TIMED_OUT" or "CANCELED",
             "completion",
-            timeoutSeconds,
+            timeoutSeconds + 60,
             progress,
             cancellationToken);
 
